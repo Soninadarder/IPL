@@ -15,22 +15,22 @@ def idea(n, preg, resp, nota, fondo, color, rot):
 
 # (pantalla, estado) -> segundos
 pantallas = []
-p1a = (f'<div class="abs" style="left:80px;top:420px;font-size:128px;font-weight:700;line-height:.95;letter-spacing:-.02em">¿Vas a regalar un juguete que <span class="fosfo">«habla»</span>?</div>{MAR}', "#F6EFE3")
-p1b = (p1a[0].replace(MAR, '') + f'<div class="abs mano" style="left:90px;top:1050px;font-size:84px;color:{T};transform:rotate(-3deg)">Antes, hazte estas<br>3 preguntas 👇</div><div class="abs" style="left:620px;top:1240px">{d.flecha(N, 170, 30)}</div>{MAR}', "#F6EFE3")
+p1a = (f'<div class="abs" style="left:80px;top:400px;font-size:132px;font-weight:700;line-height:.95;letter-spacing:-.02em">Lo que la IA <span class="fosfo">no puede</span> evaluar por ti</div>{MAR}', "#F6EFE3")
+p1b = (p1a[0].replace(MAR, '') + f'<div class="abs mano" style="left:90px;top:1080px;font-size:84px;color:{T};transform:rotate(-3deg)">3 cosas, antes<br>de poner notas 👇</div><div class="abs" style="left:620px;top:1270px">{d.flecha(N, 170, 30)}</div>{MAR}', "#F6EFE3")
 pantallas.append([(p1a, 1.0), (p1b, 3.8)])
 for n, preg, resp, nota, fondo, color, rot in [
-    (1, "¿Funciona sin internet?", "Si no, lo que oye sale de casa.", "pregunta antes de comprar", "#F3E6D3", M, -1.5),
-    (2, "¿Graba su voz o su cara?", "Mira qué guarda y dónde.", "la letra pequeña importa", "#EAF0E4", S, 1.2),
-    (3, "¿Lo usaremos juntos?", "Ningún juguete sustituye un rato contigo.", "eso no lo hace ninguna IA ❤️", "#F8E3D6", T, -2),
+    (1, "El esfuerzo que no se ve", "Un 5 puede valer más que un 8.", "tú sabes lo que le ha costado", "#F3E6D3", M, -1.5),
+    (2, "De dónde partía", "Mira su camino, no solo la meta.", "cada alumno, su punto de salida", "#EAF0E4", S, 1.2),
+    (3, "Cómo se lo dices", "La misma nota, con otra mirada.", "eso no lo hace ninguna IA ❤️", "#F8E3D6", T, -2),
 ]:
     a, b = idea(n, preg, resp, nota, fondo, color, rot)
     pantallas.append([(a, 1.2), (b, 5.8)])
 f_a = (f'<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:{N}"></div>'
-       f'<div class="abs" style="left:80px;top:520px;font-size:120px;font-weight:700;line-height:1;color:#F6EFE3">Ante la duda…</div>', N)
-f_b = (f_a[0] + f'<div class="posit" style="left:120px;top:860px;width:840px;transform:rotate(-2.5deg)"><span style="font-size:80px;font-weight:700;line-height:1.1">un juego de mesa en familia 🎲</span></div>'
-       f'<div class="abs mano" style="left:90px;top:1300px;font-size:64px;color:{M};transform:rotate(-2deg)">más ideas para familias cada semana</div>'
+       f'<div class="abs" style="left:80px;top:500px;font-size:120px;font-weight:700;line-height:1;color:#F6EFE3">La IA ayuda a evaluar.</div>', N)
+f_b = (f_a[0] + f'<div class="posit" style="left:120px;top:900px;width:840px;transform:rotate(-2.5deg)"><span style="font-size:80px;font-weight:700;line-height:1.1">Educar sigue siendo cosa nuestra 🙌</span></div>'
+       f'<div class="abs mano" style="left:90px;top:1340px;font-size:64px;color:{M};transform:rotate(-2deg)">guárdalo para la junta de evaluación</div>'
        f'<div class="marca" style="left:80px;bottom:120px;font-size:40px;color:#F6EFE3">@ipl.iaeducacion</div>', N)
-pantallas.append([(f_a, 0.8), (f_b, 4.2)])
+pantallas.append([(f_a, 0.8), (f_b, 4.4)])
 
 estados = [e for p in pantallas for e, _ in p]
 nombres = [f"p{i}_{j}" for i, p in enumerate(pantallas) for j in range(len(p))]
