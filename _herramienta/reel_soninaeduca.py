@@ -3,7 +3,7 @@
 
 Uso: python3 reel_soninaeduca.py SALIDA/ [MUSICA.mp3 VOLUMEN]
   Sin música solo genera las diapositivas, la portada y el montaje en miniatura.
-Necesita carrusel.py (render + doodle, fuentes Space Grotesk y Caveat en base64) en la misma carpeta.
+Necesita carrusel.py (render + doodle, fuentes de @soninaeduca: Fraunces + Caveat, en base64) en la misma carpeta.
 Cada pantalla = lista de estados (html, segundos). El último estado (pantalla completa) dura ≥ 4 s.
 Para un reel nuevo cambia solo el bloque CONTENIDO.
 """
@@ -66,7 +66,7 @@ f_b = (f_a[0] + f'<div class="posit" style="right:90px;top:860px;width:820px;tra
 pantallas.append([(f_a, 0.8), (f_b, 4.2)])
 
 # Cierre con firma
-c = (f'<div class="abs" style="left:90px;top:540px;font-size:84px;font-weight:700;line-height:1.1;transform:rotate(-1deg)">Sígueme para más ideas<br>para <span class="fosfo">educar en familia</span></div>'
+c = (f'<div class="abs" style="left:90px;top:540px;font-size:70px;white-space:nowrap;font-weight:700;line-height:1.1;transform:rotate(-1deg)">Sígueme para más ideas<br>para <span class="fosfo">educar en familia</span></div>'
      f'<div class="abs" style="right:120px;top:830px">{d.estrella(T, 90)}</div>'
      f'<div class="abs mano" style="left:180px;top:1010px;font-size:120px;color:{R};transform:rotate(-4deg)">— Sonina</div>'
      f'<div class="abs" style="left:0;width:1080px;top:1300px;text-align:center;font-size:54px;font-weight:700">@soninaeduca</div>', "#FBF1E6")

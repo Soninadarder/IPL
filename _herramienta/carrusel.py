@@ -25,11 +25,11 @@ def _b64(nombre):
 
 
 # Juego de letras por cuenta (6-12-2026): IPL lleva Outfit + Kalam para no parecerse a @soninaeduca
-# (que sigue con Space Grotesk + Caveat). Cambiar con  carrusel.ESTILO = "soninaeduca"  antes de render().
+# (que desde el 6-12 lleva Fraunces + Caveat). Cambiar con  carrusel.ESTILO = "soninaeduca"  antes de render().
 ESTILO = "ipl"
 JUEGOS = {
     "ipl":         {"texto": "outfit",        "mano": "kalam",  "pesos_mano": {400: 400, 500: 400, 700: 700}, "ajuste_mano": "84%"},
-    "soninaeduca": {"texto": "space-grotesk", "mano": "caveat", "pesos_mano": {400: 400, 500: 500, 700: 700}, "ajuste_mano": "100%"},
+    "soninaeduca": {"texto": "fraunces", "mano": "caveat", "pesos_mano": {400: 400, 500: 500, 700: 700}, "ajuste_mano": "100%"},
 }
 
 
