@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generador de carruseles y reels de @ipl.iaeducacion (versión 28-11-2026, estilo «hecho a mano»).
+"""Generador de carruseles y reels de @ipl.iaeducacion (versión 6-12-2026, estilo «hecho a mano»).
 
 Uso desde otro script:
     from carrusel import render, pantalla, doodle
@@ -24,11 +24,22 @@ def _b64(nombre):
     return base64.b64encode(p.read_bytes()).decode()
 
 
+# Juego de letras por cuenta (6-12-2026): IPL lleva Outfit + Kalam para no parecerse a @soninaeduca
+# (que sigue con Space Grotesk + Caveat). Cambiar con  carrusel.ESTILO = "soninaeduca"  antes de render().
+ESTILO = "ipl"
+JUEGOS = {
+    "ipl":         {"texto": "outfit",        "mano": "kalam",  "pesos_mano": {400: 400, 500: 400, 700: 700}, "ajuste_mano": "84%"},
+    "soninaeduca": {"texto": "space-grotesk", "mano": "caveat", "pesos_mano": {400: 400, 500: 500, 700: 700}, "ajuste_mano": "100%"},
+}
+
+
 def _css_fuentes():
+    j = JUEGOS[ESTILO]
     out = []
     for peso in (400, 500, 700):
-        out.append(f"@font-face{{font-family:'SG';font-weight:{peso};src:url(data:font/woff2;base64,{_b64(f'space-grotesk-latin-{peso}-normal.woff2')}) format('woff2')}}")
-        out.append(f"@font-face{{font-family:'Caveat';font-weight:{peso};src:url(data:font/woff2;base64,{_b64(f'caveat-latin-{peso}-normal.woff2')}) format('woff2')}}")
+        out.append(f"@font-face{{font-family:'SG';font-weight:{peso};src:url(data:font/woff2;base64,{_b64(j['texto'] + f'-latin-{peso}-normal.woff2')}) format('woff2')}}")
+        pm = j["pesos_mano"][peso]
+        out.append(f"@font-face{{font-family:'Caveat';font-weight:{peso};src:url(data:font/woff2;base64,{_b64(j['mano'] + f'-latin-{pm}-normal.woff2')}) format('woff2');size-adjust:{j['ajuste_mano']}}}")
     return "\n".join(out)
 
 

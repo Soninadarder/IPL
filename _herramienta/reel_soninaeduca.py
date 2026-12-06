@@ -9,6 +9,7 @@ Para un reel nuevo cambia solo el bloque CONTENIDO.
 """
 import sys, subprocess, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import carrusel; carrusel.ESTILO = "soninaeduca"  # letra propia de @soninaeduca
 from carrusel import render, doodle as d
 
 N = "#2B2A3F"; T = "#D9734E"; M = "#E8B04B"; S = "#7FA37A"; R = "#C9576B"

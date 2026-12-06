@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0, "/home/claude/insta")
+import sys; import pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from carrusel import render, doodle as d
 
 N = "#1D2B4F"; T = "#D9734E"; M = "#E8B04B"; S = "#7FA37A"

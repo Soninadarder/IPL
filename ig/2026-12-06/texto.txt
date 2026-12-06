@@ -1,7 +1,7 @@
 ¿Y si esta semana tus alumnos se evaluaran antes de ver sus notas? 🪞✨
 Cuando un alumno se mira primero a sí mismo, la nota deja de ser una sorpresa y se convierte en una conversación. Te dejo un prompt listo para copiar y crear su autoevaluación de fin de trimestre.
 
-1️⃣ Copia el prompt y cambia lo que va entre [corchetes].
+1️⃣ Pausa el vídeo en el prompt (o haz captura) y cambia lo que va entre [corchetes].
 2️⃣ Pídele ajustes: edad, ejemplo de respuesta, 15 minutos, un folio.
 3️⃣ Las respuestas de tus alumnos léelas tú: no se las pases a la IA.
 4️⃣ En casa: 3 preguntas antes de ver el boletín 🏡
