@@ -154,6 +154,13 @@ p { margin: 0; }
 .search { flex: 1 1 220px; min-width: 0; display: flex; }
 .search input { width: 100%; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font: inherit; padding: 0 18px; }
 .count { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+.mw { display:flex; flex-wrap:wrap; gap:10px; margin:4px 0 30px; }
+.mw span { font-weight:700; letter-spacing:1.2px; text-transform:uppercase; font-size:13px; padding:9px 16px; border-radius:999px; background:var(--navy); color:var(--gold-soft); animation:mwp 6s ease-in-out infinite; }
+.mw span:nth-child(2){animation-delay:1.2s}.mw span:nth-child(3){animation-delay:2.4s}.mw span:nth-child(4){animation-delay:3.6s}.mw span:nth-child(5){animation-delay:4.8s}
+@keyframes mwp { 0%,70%,100%{transform:none;box-shadow:none} 10%{transform:translateY(-4px);box-shadow:0 8px 20px rgba(28,43,74,.25)} }
+@media (prefers-reduced-motion: reduce){ .mw span{animation:none} }
+.mquote { border-left:4px solid var(--gold); padding:6px 0 6px 18px; margin:26px 0 0; font-style:italic; color:var(--muted); }
+.course .tag7 { font-size:11.5px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--gold-ink); }
 .course { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: transform .2s, border-color .2s; }
 .course:hover { transform: translateY(-3px); border-color: var(--gold); }
 .course .cat { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold-ink); }
@@ -308,6 +315,7 @@ footer a:hover { color: var(--gold-soft); }
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
     <nav class="menu" id="menu" aria-label="Secciones">
       <a href="#ia">Formación IA</a>
+      <a href="#mates">Matemáticas</a>
       <a href="#cursos">Cursos</a>
       <a href="#servicios">Servicios</a>
       <a href="#experiencia">Experiencia</a>
@@ -367,7 +375,7 @@ footer a:hover { color: var(--gold-soft); }
   <section class="band dark" id="ia">
     <div class="wrap">
       <div class="head">
-        <div class="eyebrow">Nuestra formación estrella</div>
+        <div class="eyebrow">Especialidad IPL · Nuestra formación estrella</div>
         <h2>Inteligencia artificial para docentes</h2>
         <p class="lead">Formación práctica para que cada profesor use la IA en su día a día: preparar clases, crear materiales, corregir y dar feedback, atender a la diversidad y enseñar a los alumnos a usarla con criterio.</p>
       </div>
@@ -409,12 +417,35 @@ footer a:hover { color: var(--gold-soft); }
     </div>
   </section>
 
+  <section class="band alt" id="mates">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Especialidad IPL · Bloque 7 · Pensamiento matemático</div>
+        <h2>Matemáticas que se entienden</h2>
+        <p class="lead">Desarrolla las matemáticas de tus alumnos —y las tuyas— de una forma viva, manipulativa y divertida. Formamos al profesorado en un enfoque competencial: el alumnado manipula, razona, conjetura, discute y demuestra; la resolución de problemas está en el centro y el cálculo se entiende antes de mecanizarse. Trabajamos las estrategias de cálculo mental <strong>y</strong> los algoritmos de siempre, para que nadie se quede atrás; retos para quien quiere ir más lejos, y la IA como compañera del pensamiento matemático.</p>
+      </div>
+      <div class="mw" aria-label="Manipular, razonar, comunicar, conectar, retar"><span>Manipular</span><span>Razonar</span><span>Comunicar</span><span>Conectar</span><span>Retar</span></div>
+      <div class="grid g3">
+        <article class="course tilt"><div class="tag7">7.1 · Manipular</div><h3>Toca, dibuja, piensa</h3><p>Materiales manipulativos y el paso de lo concreto a lo visual y a lo abstracto, de Infantil a 6.º.</p></article>
+        <article class="course tilt"><div class="tag7">7.2 · Calcular</div><h3>Calcular con cabeza</h3><p>Estrategias de cálculo mental por descomposición y también el algoritmo de siempre, con su verbalización para mecanizarlo.</p></article>
+        <article class="course tilt"><div class="tag7">7.3 · Razonar y comunicar</div><h3>¿Y tú cómo lo has pensado?</h3><p>Resolución de problemas, conjeturas, discusión en el aula y buenas preguntas para que hablen de matemáticas.</p></article>
+        <article class="course tilt"><div class="tag7">7.4 · Retar</div><h3>Retos que enganchan</h3><p>Problemas ricos, historias de lógica, retos semanales, jornadas matemáticas y propuestas para quien quiere ir más lejos.</p></article>
+        <article class="course tilt"><div class="tag7">7.5 · Inclusión</div><h3>Matemáticas para todas</h3><p>Mínimos, pruebas adaptadas y de lectura fácil y apoyos visuales para que nadie se quede atrás.</p></article>
+        <article class="course tilt"><div class="tag7">7.6 · Evaluar</div><h3>Evaluar lo que de verdad saben</h3><p>Observación, rúbricas, pruebas competenciales y corrección por evidencias.</p></article>
+        <article class="course tilt"><div class="tag7">7.7 · Coordinar</div><h3>Liderar el cambio en matemáticas</h3><p>Coordinar el departamento y llevar un enfoque competencial de Infantil a 6.º con datos y seguimiento.</p></article>
+        <article class="course tilt"><div class="tag7">7.8 · IA</div><h3>IA y pensamiento matemático</h3><p>Crear retos y corregir con IA, y enseñar a ponerla a prueba: estimar, comprobar y detectar errores.</p></article>
+      </div>
+      <p class="mquote">«La IA y el pensamiento matemático van de la mano: las dos piden razonar, estimar, buscar patrones y comprobar si una respuesta tiene sentido.» — Sonina Darder, CEO de IPL</p>
+      <div class="note" style="margin-top:22px"><span><strong>Formato:</strong> talleres de 4 sesiones de 1 hora, adaptables a Infantil, Primaria y al claustro completo.</span><span><a href="#contacto">Pide el Bloque 7 para tu colegio</a></span></div>
+    </div>
+  </section>
+
   <section class="band" id="cursos">
     <div class="wrap">
       <div class="head">
-        <div class="eyebrow">Catálogo IPL · seis bloques</div>
+        <div class="eyebrow">Catálogo IPL · siete bloques</div>
         <h2>Elige tus bloques</h2>
-        <p class="lead">El catálogo está organizado en seis bloques. Cada colegio elige el bloque o los bloques que quiere trabajar y avanza a su ritmo: uno por trimestre, uno por curso o los que necesite. Una red de profesionales, líderes educativos y docentes dirige cada formación, y las sesiones se adaptan a las necesidades del centro.</p>
+        <p class="lead">El catálogo está organizado en siete bloques. Cada colegio elige el bloque o los bloques que quiere trabajar y avanza a su ritmo: uno por trimestre, uno por curso o los que necesite. Una red de profesionales, líderes educativos y docentes dirige cada formación, y las sesiones se adaptan a las necesidades del centro.</p>
       </div>
       <div class="filters" id="filters">
         <button class="chip-btn" aria-pressed="true" data-f="todos">Todos</button>
@@ -424,12 +455,13 @@ footer a:hover { color: var(--gold-soft); }
         <button class="chip-btn" aria-pressed="false" data-f="metodo">4 · Metodologías y evaluación</button>
         <button class="chip-btn" aria-pressed="false" data-f="gestion">5 · Dispositivos y seguridad</button>
         <button class="chip-btn" aria-pressed="false" data-f="ia">6 · Inteligencia artificial</button>
+        <button class="chip-btn" aria-pressed="false" data-f="mate">7 · Pensamiento matemático</button>
         <label class="search" for="q" style="color:inherit"><span class="sr" style="position:absolute;left:-9999px">Buscar un curso</span><input id="q" type="search" placeholder="Buscar un curso…" autocomplete="off"></label>
       </div>
       <p class="count" id="count" role="status"></p>
       <div class="grid g3" id="course-grid"></div>
       <div class="note">
-        <span><strong>Duración:</strong> en el bloque de IA, cada formación es una sesión práctica de 1 hora (o 45 minutos); el resto, talleres de 4 a 6 horas adaptables al centro.</span>
+        <span><strong>Duración:</strong> en el bloque de IA, cada formación es una sesión práctica de 1 hora (o 45 minutos); el resto (también el Bloque 7 · Pensamiento matemático), talleres de 4 a 6 horas adaptables al centro.</span>
         <span><strong>Bonificables</strong> a través de FUNDAE.</span>
         <span><strong>¿No encuentras lo que buscas?</strong> Añadimos cursos constantemente: <a href="#contacto">pregúntanos</a>.</span>
       </div>
@@ -717,9 +749,17 @@ footer a:hover { color: var(--gold-soft); }
     ["ia", "6.5 Organizar el trabajo docente con IA", "Planificación, informes para familias y comunicaciones.", 1],
     ["ia", "6.6 Crear recursos interactivos y visuales con IA", "Presentaciones, juegos de repaso y webs para el aula.", 1],
     ["ia", "6.7 IA, ética, privacidad y alumnado", "Protección de datos, sesgos y normas de uso para el colegio.", 1],
-    ["ia", "6.8 Plan de IA para el centro", "Para equipos directivos y coordinación TIC.", 1]
+    ["ia", "6.8 Plan de IA para el centro", "Para equipos directivos y coordinación TIC.", 1],
+    ["mate", "7.1 Toca, dibuja, piensa", "Materiales manipulativos y el paso de lo concreto a lo visual y a lo abstracto, de Infantil a 6.º.", 1],
+    ["mate", "7.2 Calcular con cabeza", "Estrategias de cálculo mental por descomposición y también el algoritmo de siempre, con su verbalización para mecanizarlo.", 1],
+    ["mate", "7.3 ¿Y tú cómo lo has pensado?", "Resolución de problemas, conjeturas, discusión en el aula y buenas preguntas para que hablen de matemáticas.", 1],
+    ["mate", "7.4 Retos que enganchan", "Problemas ricos, historias de lógica, retos semanales, jornadas matemáticas y propuestas para quien quiere ir más lejos.", 1],
+    ["mate", "7.5 Matemáticas para todas", "Mínimos, pruebas adaptadas y de lectura fácil y apoyos visuales para que nadie se quede atrás.", 1],
+    ["mate", "7.6 Evaluar lo que de verdad saben", "Observación, rúbricas, pruebas competenciales y corrección por evidencias.", 1],
+    ["mate", "7.7 Liderar el cambio en matemáticas", "Coordinar el departamento y llevar un enfoque competencial de Infantil a 6.º con datos y seguimiento.", 1],
+    ["mate", "7.8 IA y pensamiento matemático", "Crear retos y corregir con IA, y enseñar a ponerla a prueba: estimar, comprobar y detectar errores.", 1]
   ];
-  var CAT = { apple: "Bloque 1 · Apple e iPad", google: "Bloque 2 · Google para Educación", steam: "Bloque 3 · Programación, robótica y STEAM", metodo: "Bloque 4 · Metodologías y evaluación", gestion: "Bloque 5 · Gestión de dispositivos y seguridad", ia: "Bloque 6 · Inteligencia artificial para docentes" };
+  var CAT = { apple: "Bloque 1 · Apple e iPad", google: "Bloque 2 · Google para Educación", steam: "Bloque 3 · Programación, robótica y STEAM", metodo: "Bloque 4 · Metodologías y evaluación", gestion: "Bloque 5 · Gestión de dispositivos y seguridad", ia: "Bloque 6 · Inteligencia artificial para docentes", mate: "Bloque 7 · Pensamiento matemático" };
   var grid = document.getElementById("course-grid"), q = document.getElementById("q"), countEl = document.getElementById("count"), filt = "todos";
   function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function render() {
@@ -736,7 +776,7 @@ footer a:hover { color: var(--gold-soft); }
       var p = document.createElement("p"); p.textContent = c[2]; a.appendChild(p);
       grid.appendChild(a);
     });
-    countEl.textContent = n === 0 ? "No hay cursos con ese nombre. Escríbenos y te lo preparamos." : (n === 1 ? "1 formación" : n + " formaciones") + (filt === "todos" && !term ? " en 6 bloques" : "");
+    countEl.textContent = n === 0 ? "No hay cursos con ese nombre. Escríbenos y te lo preparamos." : (n === 1 ? "1 formación" : n + " formaciones") + (filt === "todos" && !term ? " en 7 bloques" : "");
   }
   document.querySelectorAll("#filters .chip-btn").forEach(function (b) { b.addEventListener("click", function () { filt = b.dataset.f; document.querySelectorAll("#filters .chip-btn").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); render(); }); });
   q.addEventListener("input", render); render();
