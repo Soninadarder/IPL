@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generador de carruseles y reels de @ipl.iaeducacion (versión 6-12-2026, estilo «hecho a mano»).
+"""Generador de carruseles y reels de @ipl.iaeducacion (versión 18-12-2026, estilo «hecho a mano»).
 
 Uso desde otro script:
     from carrusel import render, pantalla, doodle
@@ -108,7 +108,10 @@ def render(pantallas, salida, ancho=1080, alto=1350, formato="jpg", nombres=None
     salida = pathlib.Path(salida); salida.mkdir(parents=True, exist_ok=True)
     rutas = []
     with sync_playwright() as p:
-        nav = p.chromium.launch()
+        try:
+            nav = p.chromium.launch()
+        except Exception:
+            nav = p.chromium.launch(executable_path="/opt/pw-browsers/chromium", args=["--no-sandbox"])
         pag = nav.new_page(viewport={"width": ancho, "height": alto})
         for i, (cuerpo, bg) in enumerate(pantallas, 1):
             pag.set_content(pagina(cuerpo, ancho, alto, bg))
