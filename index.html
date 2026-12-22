@@ -194,11 +194,27 @@ p { margin: 0; }
 #ficha-body { padding: clamp(22px, 4vw, 40px); display: flex; flex-direction: column; gap: 14px; }
 #ficha-body h2 { font-size: clamp(25px, 4vw, 34px); padding-right: 40px; }
 #ficha-body .f-meta { font-weight: 700; color: var(--gold-ink); }
-#ficha-x { display: block; position: sticky; top: 12px; margin: 12px 12px -56px auto; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--navy); color: #FFFFFF; font-size: 24px; line-height: 1; cursor: pointer; z-index: 2; }
+#ficha-x { display: block; position: sticky; top: 12px; margin: 12px 12px -56px auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(212,175,106,.7); background: #111C33; color: #FFFFFF; font-size: 24px; line-height: 1; cursor: pointer; z-index: 2; }
 .f-box { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; background: var(--band); border-radius: 14px; padding: 18px 20px; font-size: 15px; }
 .f-box ul { margin: 6px 0 0; padding-left: 18px; } .f-box p { margin-top: 6px; }
 @media (max-width: 620px) { .f-box { grid-template-columns: 1fr; } }
 .abre { cursor: pointer; }
+.ico-c { width: 50px; height: 50px; flex: none; border-radius: 15px; display: grid; place-items: center; background: var(--navy); color: #D4AF6A; transition: transform .25s; }
+.ico-c svg { width: 26px; height: 26px; }
+.ia-card .ico-c { background: rgba(212,175,106,.16); border: 1px solid rgba(212,175,106,.45); position: relative; }
+.abre:hover .ico-c, .course:hover .ico-c, .f-lista button:hover .ico-c { transform: rotate(-6deg) scale(1.08); }
+#ficha-body .f-hero { position: relative; overflow: hidden; margin: calc(-1 * clamp(22px, 4vw, 40px)); margin-bottom: 8px; padding: clamp(28px, 5vw, 48px) clamp(22px, 4vw, 40px) clamp(26px, 4vw, 40px); color: #FFFFFF; background: radial-gradient(460px 320px at 88% 18%, rgba(212,175,106,.32), transparent 70%), linear-gradient(135deg, #24365C, #111C33); display: flex; flex-direction: column; gap: 14px; }
+.f-hero > * { position: relative; }
+.f-hero .eyebrow { color: #D4AF6A; padding-right: 48px; }
+.f-hero h2 { max-width: 17ch; padding-right: 0 !important; font-size: clamp(28px, 5vw, 44px) !important; }
+.f-hero .f-dib { position: absolute; right: clamp(-30px, 2vw, 34px); top: 50%; width: clamp(170px, 30vw, 250px); transform: translateY(-50%) rotate(-8deg); color: #D4AF6A; opacity: .34; }
+.f-dib svg { width: 100%; display: block; stroke-width: 1; }
+.f-datos { display: flex; flex-wrap: wrap; gap: 8px; }
+.f-datos span { font-size: 14px; font-weight: 600; padding: 6px 13px; border-radius: 999px; background: rgba(17,28,51,.6); border: 1px solid rgba(212,175,106,.55); }
+.f-frase { font-family: var(--font-display); font-size: clamp(19px, 2.8vw, 24px); line-height: 1.38; max-width: 30ch; color: #F1E3C6; margin-top: 6px !important; }
+@media (max-width: 620px) { .f-hero .f-dib { top: 74px; right: -40px; transform: rotate(-8deg); opacity: .2; } }
+#ficha[open] .f-hero > *:not(.f-dib) { animation: sube .5s both; } #ficha[open] .f-hero > *:nth-child(3) { animation-delay: .06s; } #ficha[open] .f-hero > *:nth-child(4) { animation-delay: .12s; } #ficha[open] .f-hero > *:nth-child(5) { animation-delay: .2s; }
+@keyframes sube { from { opacity: 0; transform: translateY(14px); } }
 .ia-card .ver { margin-top: auto; position: relative; color: var(--gold-soft); border-color: var(--gold-soft); }
 .ia-card .ver:hover { background: var(--gold-soft); color: #1C2B4A; border-color: var(--gold-soft); }
 .course.abre .ver { margin-top: auto; }
@@ -206,7 +222,7 @@ p { margin: 0; }
 .f-gancho p { font-family: var(--font-display); font-size: clamp(18px, 2.6vw, 21px); line-height: 1.4; margin-top: 4px; }
 .f-gancho ul { margin: 6px 0 0; padding-left: 18px; } .f-gancho li { margin-top: 4px; }
 .f-gancho b, .f-idea b { color: var(--gold-ink); }
-.f-idea { border: 1px solid var(--gold); border-radius: 14px; padding: 16px 20px; }
+.f-idea { border: 1px solid var(--gold); background: rgba(212,175,106,.13); border-radius: 14px; padding: 16px 20px; }
 .f-idea p { margin: 4px 0 0; } .f-idea small { display: block; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
 .f-lead { font-size: 18px; color: var(--muted); }
 .f-tit { margin-top: 10px; font-size: 22px; }
@@ -214,7 +230,7 @@ p { margin: 0; }
 @media (max-width: 620px) { .f-lista { grid-template-columns: 1fr; } }
 .f-lista button { display: flex; flex-direction: column; gap: 5px; text-align: left; font: inherit; color: inherit; background: var(--band); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; cursor: pointer; }
 .f-lista button:hover { border-color: var(--gold); }
-.f-lista button b { font-family: var(--font-display); } .f-lista button span { font-size: 14.5px; color: var(--muted); } .f-lista button small { font-size: 13px; font-weight: 700; color: var(--gold-ink); margin-top: auto; }
+.f-lista button b { font-family: var(--font-display); } .f-lista button span { font-size: 14.5px; color: var(--muted); } .f-lista button .ico-c { color: #D4AF6A; } .f-lista button small { font-size: 13px; font-weight: 700; color: var(--gold-ink); margin-top: auto; }
 .f-hint { font-size: 14.5px; color: var(--muted); }
 .f-ses { border-top: 2px solid var(--gold); padding-top: 12px; }
 .f-ses label { flex-direction: row; align-items: center; gap: 12px; color: inherit; min-height: 44px; }
@@ -725,7 +741,7 @@ footer a:hover { color: var(--gold-soft); }
 <a class="to-top" href="#inicio" aria-label="Volver arriba">↑</a>
 
 <script src="catalogo/catalogo.js?v=20261222"></script>
-<script src="catalogo/ganchos.js?v=20261222"></script>
+<script src="catalogo/ganchos.js?v=20261222b"></script>
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -795,12 +811,16 @@ footer a:hover { color: var(--gold-soft); }
   function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   /* Ficha con el temario completo. Cada una tiene su enlace: …/IPL/#formacion-7.2 */
   var dlg = document.getElementById("ficha"), body = document.getElementById("ficha-body"), pedir = document.getElementById("ficha-pedir"), actual = null;
+  function dibujo(p, cls) { var x = document.createElement("span"); x.className = cls; x.setAttribute("aria-hidden", "true"); x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (p || "") + "</svg>"; return x; }
+  function cabecera(eb, tit, ico, datos, frase) {
+    var h = el("header", "f-hero"); h.appendChild(dibujo(ico, "f-dib")); h.appendChild(el("div", "eyebrow", eb)); var t = el("h2", "", tit); t.id = "ficha-t"; h.appendChild(t);
+    if (datos.length) { var d = el("div", "f-datos"); datos.forEach(function (x) { d.appendChild(el("span", "", x)); }); h.appendChild(d); }
+    if (frase) h.appendChild(el("p", "f-frase", frase)); return h;
+  }
   function abrir(c) {
     actual = c; pedir.textContent = "Pedir información"; body.textContent = ""; var ga = GA.cursos[c.id];
-    body.appendChild(el("div", "eyebrow", CAT[c.b])); var h = el("h2", "", c.id + " · " + c.t); h.id = "ficha-t"; body.appendChild(h);
-    body.appendChild(el("p", "f-meta", c.dur + " · " + c.p));
-    if (ga) { var q1 = el("div", "f-gancho"); q1.appendChild(el("b", "", "¿Te suena?")); q1.appendChild(el("p", "", ga.g)); body.appendChild(q1); }
-    body.appendChild(el("p", "", c.d));
+    body.appendChild(cabecera(CAT[c.b], c.t, ga && ga.ico, [c.id, c.dur, c.p], ga && ga.g));
+    body.appendChild(el("p", "f-lead", c.d));
     var k = el("div", "f-box"), k1 = el("div"), k2 = el("div"), ul = el("ul"); k1.appendChild(el("b", "", "Qué aprenderán")); c.a.forEach(function (x) { ul.appendChild(el("li", "", x)); }); k1.appendChild(ul);
     k2.appendChild(el("b", "", "Con qué sale cada docente")); k2.appendChild(el("p", "", c.f)); k.appendChild(k1); k.appendChild(k2); body.appendChild(k);
     if (ga) { var q2 = el("div", "f-idea"); q2.appendChild(el("b", "", "Pruébalo mañana mismo")); q2.appendChild(el("p", "", ga.i)); q2.appendChild(el("small", "", "Un pequeño adelanto. En la formación lo trabajas con tu materia y tus materiales.")); body.appendChild(q2); }
@@ -818,11 +838,11 @@ footer a:hover { color: var(--gold-soft); }
   var NUM = ["apple", "google", "steam", "metodo", "gestion", "ia", "mate"];
   function abrirBloque(k) {
     var g = GA.bloques[k]; if (!g) return; actual = { bloque: CAT[k] }; pedir.textContent = "Pedir este bloque"; body.textContent = "";
-    body.appendChild(el("div", "eyebrow", CAT[k])); var h = el("h2", "", g.g); h.id = "ficha-t"; body.appendChild(h); body.appendChild(el("p", "f-lead", g.d));
+    var nf = C.filter(function (c) { return c.b === k; }).length; body.appendChild(cabecera(CAT[k], g.g, g.ico, [nf + " formaciones"], g.d));
     var x = el("div", "f-gancho"), ul = el("ul"); x.appendChild(el("b", "", "Qué cambia en el colegio")); g.c.forEach(function (t) { ul.appendChild(el("li", "", t)); }); x.appendChild(ul); body.appendChild(x);
     var y = el("div", "f-idea"); y.appendChild(el("b", "", "¿Por dónde empezar?")); y.appendChild(el("p", "", g.r)); body.appendChild(y);
     body.appendChild(el("h3", "f-tit", "Entra en cada formación"));
-    var l = el("div", "f-lista"); C.forEach(function (c) { if (c.b !== k) return; var b = el("button"); b.type = "button"; b.appendChild(el("b", "", c.id + " · " + c.t)); b.appendChild(el("span", "", (GA.cursos[c.id] || {}).g || c.d)); b.appendChild(el("small", "", c.dur)); b.addEventListener("click", function () { abrir(c); }); l.appendChild(b); }); body.appendChild(l);
+    var l = el("div", "f-lista"); C.forEach(function (c) { if (c.b !== k) return; var b = el("button"); b.type = "button"; b.appendChild(dibujo((GA.cursos[c.id] || {}).ico, "ico-c")); b.appendChild(el("b", "", c.id + " · " + c.t)); b.appendChild(el("span", "", (GA.cursos[c.id] || {}).g || c.d)); b.appendChild(el("small", "", c.dur)); b.addEventListener("click", function () { abrir(c); }); l.appendChild(b); }); body.appendChild(l);
     if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; history.replaceState(null, "", "#bloque-" + (NUM.indexOf(k) + 1));
   }
   function cerrar() { dlg.close(); }
@@ -837,7 +857,7 @@ footer a:hover { color: var(--gold-soft); }
   });
   document.querySelectorAll("#ia .ia-card, #mates .course").forEach(function (a) {
     var m = /^\s*(\d\.\d)/.exec(a.textContent), c = m && C.filter(function (x) { return x.id === m[1]; })[0]; if (!c) return;
-    var b = el("button", "ver", "Ver por dentro"); b.type = "button"; b.setAttribute("aria-label", "Ver por dentro: " + c.t); a.appendChild(b); a.classList.add("abre");
+    var b = el("button", "ver", "Ver por dentro"); b.type = "button"; b.setAttribute("aria-label", "Ver por dentro: " + c.t); a.appendChild(b); if (GA.cursos[c.id]) a.insertBefore(dibujo(GA.cursos[c.id].ico, "ico-c"), a.firstChild); a.classList.add("abre");
     a.addEventListener("click", function () { if (String(window.getSelection())) return; abrir(c); });
   });
   document.querySelectorAll("[data-bloque]").forEach(function (b) { b.addEventListener("click", function () { abrirBloque(b.dataset.bloque); }); });
@@ -851,6 +871,7 @@ footer a:hover { color: var(--gold-soft); }
       n++;
       if (c.b !== last) { last = c.b; var bh = el("div", "block-head"); bh.appendChild(el("h3", "", CAT[c.b])); bh.appendChild(el("p", "", INTRO[c.b])); (function (k) { var b = el("button", "ver", "Descubre este bloque"); b.type = "button"; b.addEventListener("click", function () { abrirBloque(k); }); bh.appendChild(b); })(c.b); grid.appendChild(bh); }
       var a = el("article", "course");
+      if (GA.cursos[c.id]) a.appendChild(dibujo(GA.cursos[c.id].ico, "ico-c"));
       a.appendChild(el("h4", "", c.id + " · " + c.t));
       a.appendChild(el("p", "", c.d));
       var m = el("div", "meta"); m.appendChild(el("span", "", c.dur)); m.appendChild(el("span", "", c.p)); a.appendChild(m);
