@@ -120,6 +120,10 @@ def pagina(titulo, descripcion, cuerpo, url, raiz=".."):
 <meta property="og:title" content="{html.escape(titulo)}"><meta property="og:description" content="{html.escape(descripcion)}">
 <meta property="og:url" content="{url}"><meta property="og:type" content="article">
 <link rel="icon" href="{raiz}/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="{raiz}/apple-touch-icon.png">
+<link rel="manifest" href="{raiz}/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="IPL">
+<meta name="theme-color" content="#1C2B4A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>{CSS}</style></head><body>
