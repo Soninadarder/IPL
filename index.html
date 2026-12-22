@@ -224,6 +224,7 @@ p { margin: 0; }
 .f-gancho b, .f-idea b { color: var(--gold-ink); }
 .f-idea { border: 1px solid var(--gold); background: rgba(212,175,106,.13); border-radius: 14px; padding: 16px 20px; }
 .f-idea p { margin: 4px 0 0; } .f-idea small { display: block; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+.f-c { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .f-lead { font-size: 18px; color: var(--muted); }
 .f-tit { margin-top: 10px; font-size: 22px; }
 .f-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -731,7 +732,7 @@ footer a:hover { color: var(--gold-soft); }
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year">2026</span> International Projects for Learning &amp; Educational Coaching</span>
+    <span style="flex:1 1 100%">© <span id="year">2026</span> Sonina Darder Prats · IPL International Projects for Learning &amp; Educational Coaching. Todos los derechos reservados. Los textos, temarios y materiales de esta web no se pueden copiar, publicar ni usar para dar formaciones sin permiso escrito de la autora: sdarder@ipforlearning.com.</span>
     <span>Formación bonificable a través de FUNDAE, según sus requisitos</span>
     <a href="https://www.instagram.com/ipl.iaeducacion/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.linkedin.com/company/international-projects-for-learning-ipl" target="_blank" rel="noopener">LinkedIn</a>
@@ -831,7 +832,7 @@ footer a:hover { color: var(--gold-soft); }
       if (c.s.length > 1) { var ch = el("input"); ch.type = "checkbox"; ch.value = String(i); lab.appendChild(ch); }
       lab.appendChild(hd); sec.appendChild(lab); var dl = el("dl"); x[1].forEach(function (y) { dl.appendChild(el("dt", "", y[0])); dl.appendChild(el("dd", "", y[1])); }); sec.appendChild(dl); body.appendChild(sec);
     });
-    var vb = el("button", "ver", "Ver todo el " + CAT[c.b].split(" · ")[0].toLowerCase()); vb.type = "button"; vb.addEventListener("click", function () { abrirBloque(c.b); }); body.appendChild(vb);
+    var vb = el("button", "ver", "Ver todo el " + CAT[c.b].split(" · ")[0].toLowerCase()); vb.type = "button"; vb.addEventListener("click", function () { abrirBloque(c.b); }); body.appendChild(vb); derechos();
     if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; history.replaceState(null, "", "#formacion-" + c.id);
   }
   /* Ficha de un bloque: …/IPL/#bloque-6 */
@@ -842,9 +843,10 @@ footer a:hover { color: var(--gold-soft); }
     var x = el("div", "f-gancho"), ul = el("ul"); x.appendChild(el("b", "", "Qué cambia en el colegio")); g.c.forEach(function (t) { ul.appendChild(el("li", "", t)); }); x.appendChild(ul); body.appendChild(x);
     var y = el("div", "f-idea"); y.appendChild(el("b", "", "¿Por dónde empezar?")); y.appendChild(el("p", "", g.r)); body.appendChild(y);
     body.appendChild(el("h3", "f-tit", "Entra en cada formación"));
-    var l = el("div", "f-lista"); C.forEach(function (c) { if (c.b !== k) return; var b = el("button"); b.type = "button"; b.appendChild(dibujo((GA.cursos[c.id] || {}).ico, "ico-c")); b.appendChild(el("b", "", c.id + " · " + c.t)); b.appendChild(el("span", "", (GA.cursos[c.id] || {}).g || c.d)); b.appendChild(el("small", "", c.dur)); b.addEventListener("click", function () { abrir(c); }); l.appendChild(b); }); body.appendChild(l);
+    var l = el("div", "f-lista"); C.forEach(function (c) { if (c.b !== k) return; var b = el("button"); b.type = "button"; b.appendChild(dibujo((GA.cursos[c.id] || {}).ico, "ico-c")); b.appendChild(el("b", "", c.id + " · " + c.t)); b.appendChild(el("span", "", (GA.cursos[c.id] || {}).g || c.d)); b.appendChild(el("small", "", c.dur)); b.addEventListener("click", function () { abrir(c); }); l.appendChild(b); }); body.appendChild(l); derechos();
     if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; history.replaceState(null, "", "#bloque-" + (NUM.indexOf(k) + 1));
   }
+  function derechos() { body.appendChild(el("p", "f-c", "© 2026 Sonina Darder Prats · IPL International Projects for Learning & Educational Coaching. Todos los derechos reservados. Prohibido copiar, publicar o usar este temario para dar formaciones sin permiso escrito de la autora. Para citarlo: «Sonina Darder · IPL».")); }
   function cerrar() { dlg.close(); }
   document.getElementById("ficha-x").addEventListener("click", cerrar);
   dlg.addEventListener("click", function (e) { if (e.target === dlg) cerrar(); });

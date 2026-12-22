@@ -134,7 +134,7 @@ def pagina(titulo, descripcion, cuerpo, url, raiz=".."):
 <nav class="menu" aria-label="Secciones">{menu}<a class="on" href="{raiz}/blog/">Blog</a></nav>
 </div></header>
 <main>{cuerpo}</main>
-<footer><div class="wrap"><span>© {datetime.date.today().year} International Projects for Learning &amp; Educational Coaching</span>
+<footer><div class="wrap"><span style="flex:1 1 100%">© {datetime.date.today().year} Sonina Darder Prats · IPL International Projects for Learning &amp; Educational Coaching. Todos los derechos reservados. Puedes compartir el enlace; para copiar o publicar el texto hace falta permiso escrito de la autora.</span>
 <a href="{raiz}/blog/">Blog</a><a href="{raiz}/">Volver a la web</a></div></footer>
 </body></html>
 """
