@@ -187,8 +187,8 @@ p { margin: 0; }
 .course h4 { font-family: var(--font-display); font-size: 18px; line-height: 1.2; margin: 0; text-wrap: balance; }
 .course .meta { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 8px; font-size: 14px; color: var(--muted); }
 .course .meta span:first-child { font-weight: 700; color: var(--fg); }
-.course .ver { align-self: flex-start; min-height: 44px; margin-top: 6px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--gold-ink); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
-.course .ver:hover { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+.ver { align-self: flex-start; min-height: 44px; margin-top: 6px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--gold-ink); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.ver:hover { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
 #ficha { width: min(860px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 20px; background: var(--card); color: var(--fg); overflow-y: auto; overscroll-behavior: contain; }
 #ficha::backdrop { background: rgba(17,28,51,.7); }
 #ficha-body { padding: clamp(22px, 4vw, 40px); display: flex; flex-direction: column; gap: 14px; }
@@ -198,6 +198,23 @@ p { margin: 0; }
 .f-box { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; background: var(--band); border-radius: 14px; padding: 18px 20px; font-size: 15px; }
 .f-box ul { margin: 6px 0 0; padding-left: 18px; } .f-box p { margin-top: 6px; }
 @media (max-width: 620px) { .f-box { grid-template-columns: 1fr; } }
+.abre { cursor: pointer; }
+.ia-card .ver { margin-top: auto; position: relative; color: var(--gold-soft); border-color: var(--gold-soft); }
+.ia-card .ver:hover { background: var(--gold-soft); color: #1C2B4A; border-color: var(--gold-soft); }
+.course.abre .ver { margin-top: auto; }
+.f-gancho { border-left: 4px solid var(--gold); padding: 4px 0 4px 18px; }
+.f-gancho p { font-family: var(--font-display); font-size: clamp(18px, 2.6vw, 21px); line-height: 1.4; margin-top: 4px; }
+.f-gancho ul { margin: 6px 0 0; padding-left: 18px; } .f-gancho li { margin-top: 4px; }
+.f-gancho b, .f-idea b { color: var(--gold-ink); }
+.f-idea { border: 1px solid var(--gold); border-radius: 14px; padding: 16px 20px; }
+.f-idea p { margin: 4px 0 0; } .f-idea small { display: block; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+.f-lead { font-size: 18px; color: var(--muted); }
+.f-tit { margin-top: 10px; font-size: 22px; }
+.f-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 620px) { .f-lista { grid-template-columns: 1fr; } }
+.f-lista button { display: flex; flex-direction: column; gap: 5px; text-align: left; font: inherit; color: inherit; background: var(--band); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; cursor: pointer; }
+.f-lista button:hover { border-color: var(--gold); }
+.f-lista button b { font-family: var(--font-display); } .f-lista button span { font-size: 14.5px; color: var(--muted); } .f-lista button small { font-size: 13px; font-weight: 700; color: var(--gold-ink); margin-top: auto; }
 .f-hint { font-size: 14.5px; color: var(--muted); }
 .f-ses { border-top: 2px solid var(--gold); padding-top: 12px; }
 .f-ses label { flex-direction: row; align-items: center; gap: 12px; color: inherit; min-height: 44px; }
@@ -419,6 +436,7 @@ footer a:hover { color: var(--gold-soft); }
         <div class="eyebrow">Especialidad IPL · Nuestra formación estrella</div>
         <h2>Inteligencia artificial para docentes</h2>
         <p class="lead">Formación práctica para que cada profesor use la IA en su día a día: preparar clases, crear materiales, corregir y dar feedback, atender a la diversidad y enseñar a los alumnos a usarla con criterio.</p>
+        <button class="btn gold" type="button" data-bloque="ia" style="align-self:flex-start">Descubre el bloque de IA</button>
       </div>
       <div class="grid g3">
         <article class="ia-card"><div class="tag">6.1 · Todo el claustro</div><h3>Primeros pasos con la IA en el aula</h3><p>Qué es y qué no es la IA, cómo pedirle bien las cosas y tres reglas de oro. Cada docente sale con su primer material hecho y revisado.</p></article>
@@ -464,6 +482,7 @@ footer a:hover { color: var(--gold-soft); }
         <div class="eyebrow">Especialidad IPL · Bloque 7 · Pensamiento matemático</div>
         <h2>Matemáticas que se entienden</h2>
         <p class="lead">Desarrolla las matemáticas de tus alumnos —y las tuyas— de una forma viva, manipulativa y divertida. Formamos al profesorado en un enfoque competencial: el alumnado manipula, razona, conjetura, discute y demuestra; la resolución de problemas está en el centro y el cálculo se entiende antes de mecanizarse. Trabajamos las estrategias de cálculo mental <strong>y</strong> los algoritmos de siempre, para que nadie se quede atrás; retos para quien quiere ir más lejos, y la IA como compañera del pensamiento matemático.</p>
+        <button class="btn navy" type="button" data-bloque="mate" style="align-self:flex-start">Descubre el bloque de matemáticas</button>
       </div>
       <div class="mw" aria-label="Manipular, razonar, comunicar, conectar, retar"><span>Manipular</span><span>Razonar</span><span>Comunicar</span><span>Conectar</span><span>Retar</span></div>
       <div class="grid g3">
@@ -706,6 +725,7 @@ footer a:hover { color: var(--gold-soft); }
 <a class="to-top" href="#inicio" aria-label="Volver arriba">↑</a>
 
 <script src="catalogo/catalogo.js?v=20261222"></script>
+<script src="catalogo/ganchos.js?v=20261222"></script>
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -767,39 +787,61 @@ footer a:hover { color: var(--gold-soft); }
   }); });
 
   /* Catálogo de cursos */
-  var C = window.IPL_CATALOGO || [];
+  var C = window.IPL_CATALOGO || [], GA = window.IPL_GANCHOS || { cursos: {}, bloques: {} };
   var CAT = { apple: "Bloque 1 · Apple e iPad", google: "Bloque 2 · Google para Educación", steam: "Bloque 3 · Programación, robótica y STEAM", metodo: "Bloque 4 · Metodologías y evaluación", gestion: "Bloque 5 · Gestión de dispositivos y seguridad", ia: "Bloque 6 · Inteligencia artificial para docentes", mate: "Bloque 7 · Pensamiento matemático" };
   var INTRO = {"apple": "El iPad como herramienta de trabajo del docente y de aprendizaje del alumnado: de los primeros pasos a la creación y la gestión del aula.", "google": "Las herramientas de Google aplicadas al aula y a la organización del centro.", "steam": "Pensamiento computacional, robótica, realidad aumentada y fabricación digital en el colegio.", "metodo": "Metodologías activas y evaluación para que la tecnología tenga siempre un fundamento pedagógico.", "gestion": "Que la tecnología no sea un problema: gestión de dispositivos, implantación y seguridad en la red.", "ia": "Ocho formaciones prácticas de una hora para integrar la IA en el trabajo docente, con criterio, seguridad y sin datos personales del alumnado.", "mate": "Especialidad IPL. Matemáticas que se entienden: enfoque competencial y manipulativo, problemas en el centro, cálculo por estrategias y algoritmos de siempre, retos para ir más lejos y la IA como compañera del pensamiento matemático."};
   var grid = document.getElementById("course-grid"), q = document.getElementById("q"), countEl = document.getElementById("count"), filt = "todos";
   function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   /* Ficha con el temario completo. Cada una tiene su enlace: …/IPL/#formacion-7.2 */
-  var dlg = document.getElementById("ficha"), body = document.getElementById("ficha-body"), actual = null;
+  var dlg = document.getElementById("ficha"), body = document.getElementById("ficha-body"), pedir = document.getElementById("ficha-pedir"), actual = null;
   function abrir(c) {
-    actual = c; body.textContent = "";
+    actual = c; pedir.textContent = "Pedir información"; body.textContent = ""; var ga = GA.cursos[c.id];
     body.appendChild(el("div", "eyebrow", CAT[c.b])); var h = el("h2", "", c.id + " · " + c.t); h.id = "ficha-t"; body.appendChild(h);
-    body.appendChild(el("p", "f-meta", c.dur + " · " + c.p)); body.appendChild(el("p", "", c.d));
+    body.appendChild(el("p", "f-meta", c.dur + " · " + c.p));
+    if (ga) { var q1 = el("div", "f-gancho"); q1.appendChild(el("b", "", "¿Te suena?")); q1.appendChild(el("p", "", ga.g)); body.appendChild(q1); }
+    body.appendChild(el("p", "", c.d));
     var k = el("div", "f-box"), k1 = el("div"), k2 = el("div"), ul = el("ul"); k1.appendChild(el("b", "", "Qué aprenderán")); c.a.forEach(function (x) { ul.appendChild(el("li", "", x)); }); k1.appendChild(ul);
     k2.appendChild(el("b", "", "Con qué sale cada docente")); k2.appendChild(el("p", "", c.f)); k.appendChild(k1); k.appendChild(k2); body.appendChild(k);
+    if (ga) { var q2 = el("div", "f-idea"); q2.appendChild(el("b", "", "Pruébalo mañana mismo")); q2.appendChild(el("p", "", ga.i)); q2.appendChild(el("small", "", "Un pequeño adelanto. En la formación lo trabajas con tu materia y tus materiales.")); body.appendChild(q2); }
+    body.appendChild(el("h3", "f-tit", "El temario, sesión a sesión"));
     if (c.s.length > 1) body.appendChild(el("p", "f-hint", "Marca las sesiones que os interesan y pídelas al final."));
     c.s.forEach(function (x, i) {
       var sec = el("section", "f-ses"), lab = el("label"), hd = el("h3", "", (c.s.length > 1 ? "Sesión " + (i + 1) + " · " : "") + x[0]);
       if (c.s.length > 1) { var ch = el("input"); ch.type = "checkbox"; ch.value = String(i); lab.appendChild(ch); }
       lab.appendChild(hd); sec.appendChild(lab); var dl = el("dl"); x[1].forEach(function (y) { dl.appendChild(el("dt", "", y[0])); dl.appendChild(el("dd", "", y[1])); }); sec.appendChild(dl); body.appendChild(sec);
     });
+    var vb = el("button", "ver", "Ver todo el " + CAT[c.b].split(" · ")[0].toLowerCase()); vb.type = "button"; vb.addEventListener("click", function () { abrirBloque(c.b); }); body.appendChild(vb);
     if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; history.replaceState(null, "", "#formacion-" + c.id);
+  }
+  /* Ficha de un bloque: …/IPL/#bloque-6 */
+  var NUM = ["apple", "google", "steam", "metodo", "gestion", "ia", "mate"];
+  function abrirBloque(k) {
+    var g = GA.bloques[k]; if (!g) return; actual = { bloque: CAT[k] }; pedir.textContent = "Pedir este bloque"; body.textContent = "";
+    body.appendChild(el("div", "eyebrow", CAT[k])); var h = el("h2", "", g.g); h.id = "ficha-t"; body.appendChild(h); body.appendChild(el("p", "f-lead", g.d));
+    var x = el("div", "f-gancho"), ul = el("ul"); x.appendChild(el("b", "", "Qué cambia en el colegio")); g.c.forEach(function (t) { ul.appendChild(el("li", "", t)); }); x.appendChild(ul); body.appendChild(x);
+    var y = el("div", "f-idea"); y.appendChild(el("b", "", "¿Por dónde empezar?")); y.appendChild(el("p", "", g.r)); body.appendChild(y);
+    body.appendChild(el("h3", "f-tit", "Entra en cada formación"));
+    var l = el("div", "f-lista"); C.forEach(function (c) { if (c.b !== k) return; var b = el("button"); b.type = "button"; b.appendChild(el("b", "", c.id + " · " + c.t)); b.appendChild(el("span", "", (GA.cursos[c.id] || {}).g || c.d)); b.appendChild(el("small", "", c.dur)); b.addEventListener("click", function () { abrir(c); }); l.appendChild(b); }); body.appendChild(l);
+    if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; history.replaceState(null, "", "#bloque-" + (NUM.indexOf(k) + 1));
   }
   function cerrar() { dlg.close(); }
   document.getElementById("ficha-x").addEventListener("click", cerrar);
   dlg.addEventListener("click", function (e) { if (e.target === dlg) cerrar(); });
-  dlg.addEventListener("close", function () { if (location.hash.indexOf("#formacion-") === 0) history.replaceState(null, "", location.pathname + location.search); });
+  dlg.addEventListener("close", function () { if (/^#(formacion|bloque)-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); });
   document.getElementById("ficha-pedir").addEventListener("click", function () {
     var f = document.getElementById("contact-form"), m = f.mensaje, xs = [].map.call(body.querySelectorAll("input:checked"), function (i) { return "- Sesión " + (+i.value + 1) + ": " + actual.s[+i.value][0]; });
-    var t = "Nos interesa la formación " + actual.id + " · " + actual.t + (xs.length ? ", en concreto:\n" + xs.join("\n") : ".");
+    var t = actual.bloque ? "Nos interesa el " + actual.bloque + "." : "Nos interesa la formación " + actual.id + " · " + actual.t + (xs.length ? ", en concreto:\n" + xs.join("\n") : ".");
     if (m.value.indexOf(t) < 0) m.value = (m.value.trim() ? m.value.trim() + "\n\n" : "") + t;
     f.interes.value = "Cursos del catálogo"; cerrar(); document.getElementById("contacto").scrollIntoView(); f.nombre.focus({ preventScroll: true });
   });
-  function porEnlace() { var id = location.hash.replace("#formacion-", ""); if (id !== location.hash) C.forEach(function (c) { if (c.id === id) abrir(c); }); }
+  document.querySelectorAll("#ia .ia-card, #mates .course").forEach(function (a) {
+    var m = /^\s*(\d\.\d)/.exec(a.textContent), c = m && C.filter(function (x) { return x.id === m[1]; })[0]; if (!c) return;
+    var b = el("button", "ver", "Ver por dentro"); b.type = "button"; b.setAttribute("aria-label", "Ver por dentro: " + c.t); a.appendChild(b); a.classList.add("abre");
+    a.addEventListener("click", function () { if (String(window.getSelection())) return; abrir(c); });
+  });
+  document.querySelectorAll("[data-bloque]").forEach(function (b) { b.addEventListener("click", function () { abrirBloque(b.dataset.bloque); }); });
+  function porEnlace() { var id = location.hash.replace("#formacion-", ""); if (id !== location.hash) C.forEach(function (c) { if (c.id === id) abrir(c); }); var bl = /^#bloque-([1-7])$/.exec(location.hash); if (bl) abrirBloque(NUM[bl[1] - 1]); }
   window.addEventListener("hashchange", porEnlace); setTimeout(porEnlace, 0);
   function render() {
     var term = norm(q.value.trim()); grid.textContent = ""; var n = 0, last = "";
@@ -807,12 +849,12 @@ footer a:hover { color: var(--gold-soft); }
       if (filt !== "todos" && c.b !== filt) return;
       if (term && norm(JSON.stringify(c)).indexOf(term) < 0) return;
       n++;
-      if (c.b !== last) { last = c.b; var bh = el("div", "block-head"); bh.appendChild(el("h3", "", CAT[c.b])); bh.appendChild(el("p", "", INTRO[c.b])); grid.appendChild(bh); }
+      if (c.b !== last) { last = c.b; var bh = el("div", "block-head"); bh.appendChild(el("h3", "", CAT[c.b])); bh.appendChild(el("p", "", INTRO[c.b])); (function (k) { var b = el("button", "ver", "Descubre este bloque"); b.type = "button"; b.addEventListener("click", function () { abrirBloque(k); }); bh.appendChild(b); })(c.b); grid.appendChild(bh); }
       var a = el("article", "course");
       a.appendChild(el("h4", "", c.id + " · " + c.t));
       a.appendChild(el("p", "", c.d));
       var m = el("div", "meta"); m.appendChild(el("span", "", c.dur)); m.appendChild(el("span", "", c.p)); a.appendChild(m);
-      var bt = el("button", "ver", "Ver el temario"); bt.type = "button"; bt.setAttribute("aria-label", "Ver el temario de " + c.t); bt.addEventListener("click", function () { abrir(c); }); a.appendChild(bt);
+      var bt = el("button", "ver", "Ver por dentro"); bt.type = "button"; bt.setAttribute("aria-label", "Ver por dentro: " + c.t); bt.addEventListener("click", function () { abrir(c); }); a.appendChild(bt);
       grid.appendChild(a);
     });
     countEl.textContent = n === 0 ? "No hay cursos con ese nombre. Escríbenos y te lo preparamos." : (n === 1 ? "1 formación" : n + " formaciones") + (filt === "todos" && !term ? " en 7 bloques" : "");
