@@ -82,7 +82,7 @@ a{color:inherit}h1,h2,h3{font-family:var(--font-display);line-height:1.15;text-w
 .brand span{display:block;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#C9D0DC;line-height:1.35;margin-top:3px}
 .menu{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 18px;font-size:14.5px;font-weight:500}
 .menu a{text-decoration:none;padding:10px 0;color:#E6EAF2}.menu a.on,.menu a:hover{color:var(--gold-soft)}
-@media (max-width:760px){.menu{display:none}}
+@media (max-width:900px){.top .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:12px}.menu{flex-wrap:nowrap;overflow-x:auto;width:100%;justify-content:flex-start;scrollbar-width:none}.menu a{white-space:nowrap;padding:12px 0}}
 @media (max-width:520px){.brand span{font-size:8.5px;letter-spacing:1px}}
 .hero{background:var(--navy);color:#fff;padding-block:clamp(48px,7vw,88px)}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:2.6px;text-transform:uppercase;color:var(--gold-soft)}
@@ -110,7 +110,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 
 
 def pagina(titulo, descripcion, cuerpo, url, raiz=".."):
     menu = "".join(f'<a href="{raiz}/#{a}">{t}</a>' for a, t in [
-        ("ia", "Formación IA"), ("cursos", "Cursos"), ("servicios", "Servicios"),
+        ("ia", "Formación IA"), ("mates", "Matemáticas"), ("cursos", "Cursos"),
         ("nosotros", "Sobre nosotros"), ("contacto", "Contacto")])
     return f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
@@ -162,7 +162,7 @@ def main():
               '<p>Cada semana, ideas prácticas para docentes y equipos directivos: IA en educación, evaluación, tecnología y metodologías que funcionan.</p></div></section>'
               '<div class="wrap"><div class="intro"><h2>Bienvenidos al blog de IPL</h2>'
               '<p>La inteligencia artificial ya ha entrado en los colegios, y lo ha hecho para quedarse. La pregunta no es si los docentes vamos a usarla, sino <strong>cómo usarla bien</strong>: con criterio pedagógico, protegiendo a nuestros alumnos y ganando tiempo para lo que de verdad importa, que es enseñar y acompañar.</p>'
-              '<p>Estamos en plena época de <strong>exámenes, correcciones, notas y evaluaciones</strong>, justo el momento del curso en que más se nota la falta de tiempo. Por eso empezamos por ahí: cómo puede ayudarte la IA a corregir, a dar una devolución personalizada a cada alumno y a preparar la evaluación sin perder tu criterio.</p>'
+              '<p>Empezamos por lo que más tiempo nos quita: <strong>exámenes, correcciones, notas y evaluaciones</strong>. Aquí contamos cómo puede ayudarte la IA a corregir, a dar una devolución personalizada a cada alumno y a preparar la evaluación sin perder tu criterio.</p>'
               '<p>Cada semana compartiremos aquí lo que trabajamos en nuestras <a href="../#ia">formaciones para docentes</a>: ideas probadas en el aula, ejemplos reales y pasos sencillos para empezar mañana mismo.</p>'
               '<p class="firma">Sonina Darder · CEO de IPL</p></div></div>'
               f'<div class="wrap lista">{lista}</div>')
@@ -172,7 +172,7 @@ def main():
     idx = RAIZ / "index.html"
     t = idx.read_text(encoding="utf-8")
     seccion = ('<!--BLOG:INICIO--><section class="band" id="blog"><div class="wrap">'
-               '<div class="eyebrow">Blog</div><h2 style="margin:10px 0 12px">Ideas para docentes, cada semana</h2><p style="max-width:720px;margin:0 0 28px;color:var(--muted)">Estamos en época de exámenes, correcciones y notas. Cada semana, ideas prácticas para que la inteligencia artificial te ayude a evaluar mejor y en menos tiempo, sin perder tu criterio docente.</p>'
+               '<div class="eyebrow">Blog</div><h2 style="margin:10px 0 12px">Ideas para docentes, cada semana</h2><p style="max-width:720px;margin:0 0 28px;color:var(--muted)">Cada semana, ideas prácticas para que la inteligencia artificial te ayude a evaluar mejor y en menos tiempo, sin perder tu criterio docente.</p>'
                '<div class="blog-grid">' + "".join(tarjeta(a, f'blog/{a["slug"]}.html', "h3") for a in arts[:3]) + '</div>'
                '<p style="margin-top:26px"><a class="btn navy" href="blog/">Ver todos los artículos</a></p></div></section><!--BLOG:FIN-->')
     if "<!--BLOG:INICIO-->" in t:

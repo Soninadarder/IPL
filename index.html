@@ -7,6 +7,16 @@
 <title>IPL · International Projects for Learning & Educational Coaching</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="IPL · International Projects for Learning & Educational Coaching. Formación docente en inteligencia artificial y tecnología educativa para colegios.">
+<link rel="canonical" href="https://soninadarder.github.io/IPL/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://soninadarder.github.io/IPL/">
+<meta property="og:title" content="IPL · Formación para docentes y colegios">
+<meta property="og:description" content="42 formaciones para colegios en 7 bloques: inteligencia artificial, pensamiento matemático, Apple y Google, metodologías y seguridad en la red.">
+<meta property="og:image" content="https://soninadarder.github.io/IPL/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -35,7 +45,7 @@
 }
 :root[data-theme="dark"] { --bg: #0E1628; --band: #141F36; --line: #2A3A5C; --fg: #EEF1F6; --muted: #B4BED0; --card: #18243E; --gold-ink: #D4AF6A; --gold: #D4AF6A; color-scheme: dark; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--navy-deep); }
 a { color: inherit; }
@@ -49,7 +59,7 @@ p { margin: 0; }
 .band.alt { background: var(--band); }
 .band.dark { background: var(--navy); color: var(--on-navy); }
 .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: var(--gold-ink); }
-.dark .eyebrow, .hero .eyebrow { color: var(--gold-soft); }
+.dark .eyebrow, .hero .eyebrow, .veil .eyebrow { color: var(--gold-soft); }
 .lead { font-size: 18px; color: var(--muted); max-width: 64ch; }
 .dark .lead { color: var(--on-navy-muted); }
 .head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; }
@@ -68,18 +78,19 @@ p { margin: 0; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
 .brand svg { flex: none; }
 .brand b { font-family: var(--font-display); font-size: 26px; letter-spacing: -0.3px; line-height: 1; display: block; }
-.brand span { display: block; font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: #C9D0DC; line-height: 1.35; margin-top: 3px; }
-.menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 18px; font-size: 14.5px; font-weight: 500; }
+.brand span { display: block; font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: #C9D0DC; line-height: 1.35; margin-top: 3px; white-space: nowrap; }
+.menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; font-size: 14px; font-weight: 500; }
 .menu a { text-decoration: none; padding: 10px 0; position: relative; color: #E6EAF2; }
 .menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: var(--gold-soft); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
 .menu a:hover::after, .menu a.on::after { transform: scaleX(1); }
 .menu-btn { display: none; min-height: 44px; min-width: 44px; border: 1px solid rgba(212,175,106,0.5); background: transparent; color: #FFFFFF; border-radius: 10px; font: inherit; font-weight: 600; padding: 0 14px; cursor: pointer; }
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .menu-btn { display: inline-block; }
   .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--navy-deep); flex-direction: column; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 18px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid rgba(212,175,106,0.3); }
   .menu.open { display: flex; }
 }
-@media (max-width: 520px) { .brand span { font-size: 8.5px; letter-spacing: 1px; } }
+@media (max-width: 520px) { .brand span { font-size: 8.5px; letter-spacing: .5px; } }
+@media (max-width: 350px) { .brand span { display: none; } }
 
 /* Portada */
 .hero { position: relative; background: radial-gradient(1200px 600px at 75% 30%, #24365C 0%, #111C33 60%); color: #FFFFFF; overflow: hidden; }
@@ -160,12 +171,38 @@ p { margin: 0; }
 @keyframes mwp { 0%,70%,100%{transform:none;box-shadow:none} 10%{transform:translateY(-4px);box-shadow:0 8px 20px rgba(28,43,74,.25)} }
 @media (prefers-reduced-motion: reduce){ .mw span{animation:none} }
 .mquote { border-left:4px solid var(--gold); padding:6px 0 6px 18px; margin:26px 0 0; font-style:italic; color:var(--muted); }
-.course .tag7 { font-size:11.5px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--gold-ink); }
+.course .tag7 { font-size:12.5px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--gold-ink); }
 .course { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: transform .2s, border-color .2s; }
 .course:hover { transform: translateY(-3px); border-color: var(--gold); }
 .course .cat { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold-ink); }
 .course h3 { font-size: 17.5px; }
 .course p { color: var(--muted); font-size: 14.5px; }
+.block-head { grid-column: 1 / -1; margin-top: 26px; display: flex; flex-direction: column; gap: 6px; }
+.block-head h3 { font-size: 24px; color: var(--gold-ink); }
+.block-head p { color: var(--muted); max-width: 72ch; }
+.course h4 { font-family: var(--font-display); font-size: 18px; line-height: 1.2; margin: 0; text-wrap: balance; }
+.course .meta { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 8px; font-size: 14px; color: var(--muted); }
+.course .meta span:first-child { font-weight: 700; color: var(--fg); }
+.course .ver { align-self: flex-start; min-height: 44px; margin-top: 6px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--gold-ink); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.course .ver:hover { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+#ficha { width: min(860px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 20px; background: var(--card); color: var(--fg); overflow-y: auto; overscroll-behavior: contain; }
+#ficha::backdrop { background: rgba(17,28,51,.7); }
+#ficha-body { padding: clamp(22px, 4vw, 40px); display: flex; flex-direction: column; gap: 14px; }
+#ficha-body h2 { font-size: clamp(25px, 4vw, 34px); padding-right: 40px; }
+#ficha-body .f-meta { font-weight: 700; color: var(--gold-ink); }
+#ficha-x { display: block; position: sticky; top: 12px; margin: 12px 12px -56px auto; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--navy); color: #FFFFFF; font-size: 24px; line-height: 1; cursor: pointer; z-index: 2; }
+.f-box { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; background: var(--band); border-radius: 14px; padding: 18px 20px; font-size: 15px; }
+.f-box ul { margin: 6px 0 0; padding-left: 18px; } .f-box p { margin-top: 6px; }
+@media (max-width: 620px) { .f-box { grid-template-columns: 1fr; } }
+.f-hint { font-size: 14.5px; color: var(--muted); }
+.f-ses { border-top: 2px solid var(--gold); padding-top: 12px; }
+.f-ses label { flex-direction: row; align-items: center; gap: 12px; color: inherit; min-height: 44px; }
+.f-ses label:has(input) { cursor: pointer; }
+.f-ses input { width: 24px; min-height: 24px; height: 24px; flex: none; margin: 0; accent-color: #A07A3C; }
+.f-ses h3 { font-size: 19px; }
+.f-ses dl { margin: 8px 0 6px; font-size: 15px; } .f-ses dt { font-weight: 700; margin-top: 10px; } .f-ses dd { margin: 2px 0 0; color: var(--muted); }
+.f-ses dd::first-letter { text-transform: uppercase; }
+.f-pie { position: sticky; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 12px clamp(22px, 4vw, 40px); }
 .course .new { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 3px 8px; border-radius: 6px; background: var(--gold-soft); color: #1C2B4A; }
 .note { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 15px; color: var(--muted); }
 .note strong { color: var(--fg); }
@@ -343,7 +380,7 @@ footer a:hover { color: var(--gold-soft); }
         <div class="stats">
           <div class="stat"><b data-count="20" data-prefix="+">+20</b><span>colegios formados</span></div>
           <div class="stat"><b data-count="4">4</b><span>países con proyectos</span></div>
-          <div class="stat"><b data-count="30" data-prefix="+">+30</b><span>cursos y talleres</span></div>
+          <div class="stat"><b data-count="42">42</b><span>formaciones en 7 bloques</span></div>
           <div class="stat"><b>2014</b><span>año de fundación</span></div>
         </div>
       </div>
@@ -443,9 +480,10 @@ footer a:hover { color: var(--gold-soft); }
   <section class="band" id="cursos">
     <div class="wrap">
       <div class="head">
-        <div class="eyebrow">Catálogo IPL · siete bloques</div>
+        <div class="eyebrow">Catálogo IPL 2026–2027 · 42 formaciones en 7 bloques</div>
         <h2>Elige tus bloques</h2>
         <p class="lead">El catálogo está organizado en siete bloques. Cada colegio elige el bloque o los bloques que quiere trabajar y avanza a su ritmo: uno por trimestre, uno por curso o los que necesite. Una red de profesionales, líderes educativos y docentes dirige cada formación, y las sesiones se adaptan a las necesidades del centro.</p>
+        <a class="btn navy" href="catalogo/Catalogo-IPL-2026-2027.pdf" target="_blank" rel="noopener" style="align-self:flex-start">Descargar el catálogo en PDF</a>
       </div>
       <div class="filters" id="filters">
         <button class="chip-btn" aria-pressed="true" data-f="todos">Todos</button>
@@ -461,8 +499,8 @@ footer a:hover { color: var(--gold-soft); }
       <p class="count" id="count" role="status"></p>
       <div class="grid g3" id="course-grid"></div>
       <div class="note">
-        <span><strong>Duración:</strong> en el bloque de IA, cada formación es una sesión práctica de 1 hora (o 45 minutos); el resto, talleres de 1 a 6 sesiones de 1 hora (el Bloque 7 · Pensamiento matemático, 4 sesiones) adaptables al centro.</span>
-        <span><strong>Bonificables</strong> a través de FUNDAE.</span>
+        <span><strong>Duración:</strong> en el bloque de IA, sesiones prácticas de 1 hora (o 45 minutos), y corregir con IA, en 2 sesiones; el resto, talleres de 1 a 6 sesiones de 1 hora (el Bloque 7 · Pensamiento matemático, 4 sesiones) adaptables al centro.</span>
+        <span><strong>Bonificables</strong> a través de FUNDAE, según sus requisitos (entre ellos, la duración mínima).</span>
         <span><strong>¿No encuentras lo que buscas?</strong> Añadimos cursos constantemente: <a href="#contacto">pregúntanos</a>.</span>
       </div>
     </div>
@@ -480,7 +518,7 @@ footer a:hover { color: var(--gold-soft); }
         <article class="svc tilt"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a7 7 0 017 7c0 3-2 5-3 6v3H8v-3c-1-1-3-3-3-6a7 7 0 017-7z"/><path d="M9 22h6"/></svg></div><h3>Inteligencia artificial</h3><p>Formación y acompañamiento para integrar la IA en el trabajo docente y en el aula.</p></article>
         <article class="svc tilt"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></div><h3>Expertos en formación</h3><p>Te ayudamos a planificar la formación que necesitas para desarrollar un gran proyecto en tu institución.</p></article>
         <article class="svc tilt"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></div><h3>Asesoramiento técnico y pedagógico</h3><p>Trabajamos con distintas empresas para que la tecnología no sea un problema, sino una solución.</p></article>
-        <article class="svc tilt"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><h3>Cursos bonificables</h3><p>Todos nuestros cursos pueden bonificarse a través de FUNDAE.</p></article>
+        <article class="svc tilt"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><h3>Cursos bonificables</h3><p>Nuestra formación puede bonificarse a través de FUNDAE, según sus requisitos.</p></article>
       </div>
     </div>
   </section>
@@ -607,7 +645,7 @@ footer a:hover { color: var(--gold-soft); }
     </div>
   </section>
 
-  <!--BLOG:INICIO--><section class="band" id="blog"><div class="wrap"><div class="eyebrow">Blog</div><h2 style="margin:10px 0 12px">Ideas para docentes, cada semana</h2><p style="max-width:720px;margin:0 0 28px;color:var(--muted)">Estamos en época de exámenes, correcciones y notas. Cada semana, ideas prácticas para que la inteligencia artificial te ayude a evaluar mejor y en menos tiempo, sin perder tu criterio docente.</p><div class="blog-grid"><a class="card" href="blog/2026-12-18-rubricas-con-ia.html"><time datetime="2026-12-18">18 de diciembre de 2026 · 3 min de lectura</time><h3>Rúbricas con IA: 5 claves para crear una que de verdad uses en clase</h3><p>Una buena rúbrica ahorra horas de corrección y le dice al alumno qué se espera de él. Te cuento cómo uso la IA para preparar rúbricas claras, cortas y pensadas para tu grupo, sin que dejen de ser tuyas.</p><div class="tags"><span>IA en educación</span><span>Evaluación</span><span>Docentes</span></div><span class="mas">Leer artículo →</span></a><a class="card" href="blog/2026-12-11-plan-de-refuerzo-con-ia.html"><time datetime="2026-12-11">11 de diciembre de 2026 · 3 min de lectura</time><h3>Del suspenso al plan: 5 claves para preparar con IA el refuerzo de enero</h3><p>El boletín de diciembre no es el final de nada: es el punto de partida del segundo trimestre. Te cuento cómo uso la IA para convertir los criterios no superados en un plan de refuerzo corto, concreto y que el alumno entiende, sin datos personales y sin perder el criterio docente.</p><div class="tags"><span>IA en educación</span><span>Evaluación</span><span>Docentes</span></div><span class="mas">Leer artículo →</span></a><a class="card" href="blog/2026-12-04-sesion-de-evaluacion-con-ia.html"><time datetime="2026-12-04">4 de diciembre de 2026 · 3 min de lectura</time><h3>La sesión de evaluación con IA: 5 claves para llegar preparada y salir con un plan</h3><p>Las juntas de evaluación de diciembre pueden ser una lista de notas o una conversación que cambie el segundo trimestre. Te cuento cómo uso la IA para prepararlas en menos tiempo, sin datos personales y sin perder lo más importante: mirar a cada alumno.</p><div class="tags"><span>IA en educación</span><span>Evaluación</span><span>Equipos directivos</span></div><span class="mas">Leer artículo →</span></a></div><p style="margin-top:26px"><a class="btn navy" href="blog/">Ver todos los artículos</a></p></div></section><!--BLOG:FIN-->
+  <!--BLOG:INICIO--><section class="band" id="blog"><div class="wrap"><div class="eyebrow">Blog</div><h2 style="margin:10px 0 12px">Ideas para docentes, cada semana</h2><p style="max-width:720px;margin:0 0 28px;color:var(--muted)">Cada semana, ideas prácticas para que la inteligencia artificial te ayude a evaluar mejor y en menos tiempo, sin perder tu criterio docente.</p><div class="blog-grid"><a class="card" href="blog/2026-12-18-rubricas-con-ia.html"><time datetime="2026-12-18">18 de diciembre de 2026 · 3 min de lectura</time><h3>Rúbricas con IA: 5 claves para crear una que de verdad uses en clase</h3><p>Una buena rúbrica ahorra horas de corrección y le dice al alumno qué se espera de él. Te cuento cómo uso la IA para preparar rúbricas claras, cortas y pensadas para tu grupo, sin que dejen de ser tuyas.</p><div class="tags"><span>IA en educación</span><span>Evaluación</span><span>Docentes</span></div><span class="mas">Leer artículo →</span></a><a class="card" href="blog/2026-12-11-plan-de-refuerzo-con-ia.html"><time datetime="2026-12-11">11 de diciembre de 2026 · 3 min de lectura</time><h3>Del suspenso al plan: 5 claves para preparar con IA el refuerzo de enero</h3><p>El boletín de diciembre no es el final de nada: es el punto de partida del segundo trimestre. Te cuento cómo uso la IA para convertir los criterios no superados en un plan de refuerzo corto, concreto y que el alumno entiende, sin datos personales y sin perder el criterio docente.</p><div class="tags"><span>IA en educación</span><span>Evaluación</span><span>Docentes</span></div><span class="mas">Leer artículo →</span></a><a class="card" href="blog/2026-12-04-sesion-de-evaluacion-con-ia.html"><time datetime="2026-12-04">4 de diciembre de 2026 · 3 min de lectura</time><h3>La sesión de evaluación con IA: 5 claves para llegar preparada y salir con un plan</h3><p>Las juntas de evaluación de diciembre pueden ser una lista de notas o una conversación que cambie el segundo trimestre. Te cuento cómo uso la IA para prepararlas en menos tiempo, sin datos personales y sin perder lo más importante: mirar a cada alumno.</p><div class="tags"><span>IA en educación</span><span>Evaluación</span><span>Equipos directivos</span></div><span class="mas">Leer artículo →</span></a></div><p style="margin-top:26px"><a class="btn navy" href="blog/">Ver todos los artículos</a></p></div></section><!--BLOG:FIN-->
   <section class="band dark" id="contacto">
     <div class="wrap contact">
       <div class="contact-info">
@@ -616,7 +654,7 @@ footer a:hover { color: var(--gold-soft); }
         <p class="lead">Cuéntanos qué necesitáis y te proponemos un plan de formación a medida.</p>
         <p style="font-family:var(--font-display);font-size:22px">Sonina Darder · CEO</p>
         <div class="mailbox"><code id="mail">sdarder@ipforlearning.com</code><button class="copy" id="copy" type="button">Copiar</button></div>
-        <a class="btn line" href="#" id="recursos" style="align-self:flex-start">Recursos Sonina</a>
+        <a class="btn line" href="catalogo/Catalogo-IPL-2026-2027.pdf" target="_blank" rel="noopener" style="align-self:flex-start">Catálogo en PDF</a>
       </div>
       <form id="contact-form" novalidate>
         <div class="row2">
@@ -630,6 +668,7 @@ footer a:hover { color: var(--gold-soft); }
               <option>Formación en IA para docentes</option>
               <option>Plan de formación en IA para el colegio</option>
               <option>Cursos del catálogo</option>
+              <option>Matemáticas · Bloque 7</option>
               <option>Seguridad en la red</option>
               <option>Asesoramiento técnico y pedagógico</option>
               <option>Otro tema</option>
@@ -637,7 +676,7 @@ footer a:hover { color: var(--gold-soft); }
           </label>
         </div>
         <label for="f-msg">Mensaje<textarea id="f-msg" name="mensaje" required></textarea></label>
-        <button class="btn gold" type="submit" style="align-self:flex-start">Enviar consulta</button>
+        <button class="btn gold" type="submit" style="align-self:flex-start">Preparar consulta</button>
         <p class="form-msg" id="form-msg" role="status"></p>
         <p class="privacy">Usaremos tus datos solo para responder a tu consulta.</p>
       </form>
@@ -645,15 +684,24 @@ footer a:hover { color: var(--gold-soft); }
   </section>
 </main>
 
+<dialog id="ficha" aria-labelledby="ficha-t">
+  <button id="ficha-x" type="button" aria-label="Cerrar">×</button>
+  <div id="ficha-body"></div>
+  <div class="f-pie"><button class="btn navy" id="ficha-pedir" type="button">Pedir información</button></div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> International Projects for Learning &amp; Educational Coaching</span>
-    <span>Cursos bonificables a través de FUNDAE</span>
+    <span>Formación bonificable a través de FUNDAE, según sus requisitos</span>
+    <a href="https://www.instagram.com/ipl.iaeducacion/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.linkedin.com/company/international-projects-for-learning-ipl" target="_blank" rel="noopener">LinkedIn</a>
     <a href="#inicio">Volver arriba</a>
   </div>
 </footer>
 <a class="to-top" href="#inicio" aria-label="Volver arriba">↑</a>
 
+<script src="catalogo/catalogo.js?v=20261222"></script>
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -715,65 +763,52 @@ footer a:hover { color: var(--gold-soft); }
   }); });
 
   /* Catálogo de cursos */
-  var C = [
-    ["apple", "Aprende con iPad", "Introducción a los recursos y al uso del iPad en el aula."],
-    ["apple", "Flujos de trabajo con iPad", "Recursos para comunicarnos de forma eficaz en el aula con nuestros alumnos."],
-    ["apple", "Ser productivo con iPad", "Herramientas para mejorar la productividad en el aula y en el trabajo diario."],
-    ["apple", "Ser creativo con iPad", "Herramientas que potencian la creatividad de profesores y alumnos."],
-    ["apple", "Libros digitales interactivos", "Crear libros multimedia con Pages y Book Creator (antes con iBooks Author)."],
-    ["apple", "Apple Classroom y Schoolwork", "Gestión del aula, flujo de trabajo y seguimiento del alumnado (antes con iTunes U)."],
-    ["apple", "Swift Playgrounds", "Todo lo necesario para aprender a programar desde el iPad."],
-    ["apple", "Final Cut Pro", "Taller de edición de vídeo con la herramienta profesional de Apple."],
-    ["apple", "Metodologías cooperativas con iPad", "Trabajo cooperativo y proyectos en el aula con iPad."],
-    ["google", "Google Workspace for Education", "Las herramientas de Google aplicadas a la educación."],
-    ["google", "Google Classroom y Drive", "Gestión del aula y flujo de trabajo con Google."],
-    ["google", "Google Drive", "Gestión integral de documentos en la nube."],
-    ["steam", "Programación y robótica en el aula", "Sesión básica de 1 hora: pensamiento computacional y cómo sacar partido a los robots que ya tiene el colegio."],
-    ["steam", "Realidad aumentada para aprender", "2 sesiones: la realidad aumentada en el iPad como herramienta para aprender en cada materia, y una actividad con RA para tu unidad."],
-    ["steam", "Diseño e impresión 3D", "2 sesiones: del boceto en papel a la pieza con ayuda de la IA, y las herramientas para imprimirla."],
-    ["steam", "Las aulas del siglo XXI", "1 sesión: espacios flexibles, códigos QR, gamificación y estaciones de aprendizaje."],
-    ["metodo", "Flipped Classroom", "Aprendizaje completo de la metodología de la clase invertida."],
-    ["metodo", "Aprendizaje Basado en Problemas", "Base de las nuevas metodologías y sistema de aprendizaje innovador."],
-    ["metodo", "Inteligencias múltiples", "De la teoría a la práctica para llegar a cada alumno."],
-    ["metodo", "Proyectos de Comprensión y Rutinas de pensamiento", "Las teorías del pensamiento eficaz llevadas al aula."],
-    ["metodo", "Programación neurolingüística y neurociencia", "Las bases más importantes desde un punto de vista práctico y educativo."],
-    ["metodo", "Herramientas de evaluación y portfolio", "Todo lo necesario para una evaluación eficaz y el portfolio del alumno."],
-    ["metodo", "Programación por competencias", "Sesión de trabajo para desarrollar con eficacia este modelo de programación."],
-    ["gestion", "Gestión de dispositivos (MDM)", "Gestión de iPad y dispositivos con Jamf School, Workspace ONE o Meraki."],
-    ["gestion", "Implantación del iPad en el colegio", "Pasos técnicos iniciales para que la tecnología no sea un problema."],
-    ["gestion", "Seguridad en la red", "Con IMT Lazarus: formación para claustro, familias y alumnos."],
-    ["ia", "6.1 Primeros pasos con la IA en el aula", "Para todo el claustro: qué es la IA, cómo pedirle bien las cosas y uso seguro.", 1],
-    ["ia", "6.2 Preparar materiales y programaciones con Claude", "Un proyecto por materia con tu programación: fichas, exámenes y rúbricas alineados.", 1],
-    ["ia", "6.3 Corregir y dar feedback formativo con IA", "Corrección con tus criterios y un comentario útil para cada alumno. Taller por asignaturas: 90 min o 2 × 45 min.", 1],
-    ["ia", "6.4 Atención a la diversidad con IA", "Lectura fácil, mínimos, ampliación e idioma en minutos.", 1],
-    ["ia", "6.5 Organizar el trabajo docente con IA", "Planificación, informes para familias y comunicaciones.", 1],
-    ["ia", "6.6 Crear recursos interactivos y visuales con IA", "Presentaciones, juegos de repaso y webs para el aula.", 1],
-    ["ia", "6.7 IA, ética, privacidad y alumnado", "Protección de datos, sesgos y normas de uso para el colegio.", 1],
-    ["ia", "6.8 Plan de IA para el centro", "Para equipos directivos y coordinación TIC.", 1],
-    ["mate", "7.1 Toca, dibuja, piensa", "Materiales manipulativos y el paso de lo concreto a lo visual y a lo abstracto, de Infantil a 6.º.", 1],
-    ["mate", "7.2 Calcular con cabeza", "Estrategias de cálculo mental por descomposición y también el algoritmo de siempre, con su verbalización para mecanizarlo.", 1],
-    ["mate", "7.3 ¿Y tú cómo lo has pensado?", "Resolución de problemas, conjeturas, discusión en el aula y buenas preguntas para que hablen de matemáticas.", 1],
-    ["mate", "7.4 Retos que enganchan", "Problemas ricos, historias de lógica, retos semanales, jornadas matemáticas y propuestas para quien quiere ir más lejos.", 1],
-    ["mate", "7.5 Matemáticas para todas", "Mínimos, pruebas adaptadas y de lectura fácil y apoyos visuales para que nadie se quede atrás.", 1],
-    ["mate", "7.6 Evaluar lo que de verdad saben", "Observación, rúbricas, pruebas competenciales y corrección por evidencias.", 1],
-    ["mate", "7.7 Liderar el cambio en matemáticas", "Coordinar el departamento y llevar un enfoque competencial de Infantil a 6.º con datos y seguimiento.", 1],
-    ["mate", "7.8 IA y pensamiento matemático", "Crear retos y corregir con IA, y enseñar a ponerla a prueba: estimar, comprobar y detectar errores.", 1]
-  ];
+  var C = window.IPL_CATALOGO || [];
   var CAT = { apple: "Bloque 1 · Apple e iPad", google: "Bloque 2 · Google para Educación", steam: "Bloque 3 · Programación, robótica y STEAM", metodo: "Bloque 4 · Metodologías y evaluación", gestion: "Bloque 5 · Gestión de dispositivos y seguridad", ia: "Bloque 6 · Inteligencia artificial para docentes", mate: "Bloque 7 · Pensamiento matemático" };
+  var INTRO = {"apple": "El iPad como herramienta de trabajo del docente y de aprendizaje del alumnado: de los primeros pasos a la creación y la gestión del aula.", "google": "Las herramientas de Google aplicadas al aula y a la organización del centro.", "steam": "Pensamiento computacional, robótica, realidad aumentada y fabricación digital en el colegio.", "metodo": "Metodologías activas y evaluación para que la tecnología tenga siempre un fundamento pedagógico.", "gestion": "Que la tecnología no sea un problema: gestión de dispositivos, implantación y seguridad en la red.", "ia": "Ocho formaciones prácticas de una hora para integrar la IA en el trabajo docente, con criterio, seguridad y sin datos personales del alumnado.", "mate": "Especialidad IPL. Matemáticas que se entienden: enfoque competencial y manipulativo, problemas en el centro, cálculo por estrategias y algoritmos de siempre, retos para ir más lejos y la IA como compañera del pensamiento matemático."};
   var grid = document.getElementById("course-grid"), q = document.getElementById("q"), countEl = document.getElementById("count"), filt = "todos";
   function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  /* Ficha con el temario completo. Cada una tiene su enlace: …/IPL/#formacion-7.2 */
+  var dlg = document.getElementById("ficha"), body = document.getElementById("ficha-body"), actual = null;
+  function abrir(c) {
+    actual = c; body.textContent = "";
+    body.appendChild(el("div", "eyebrow", CAT[c.b])); var h = el("h2", "", c.id + " · " + c.t); h.id = "ficha-t"; body.appendChild(h);
+    body.appendChild(el("p", "f-meta", c.dur + " · " + c.p)); body.appendChild(el("p", "", c.d));
+    var k = el("div", "f-box"), k1 = el("div"), k2 = el("div"), ul = el("ul"); k1.appendChild(el("b", "", "Qué aprenderán")); c.a.forEach(function (x) { ul.appendChild(el("li", "", x)); }); k1.appendChild(ul);
+    k2.appendChild(el("b", "", "Con qué sale cada docente")); k2.appendChild(el("p", "", c.f)); k.appendChild(k1); k.appendChild(k2); body.appendChild(k);
+    if (c.s.length > 1) body.appendChild(el("p", "f-hint", "Marca las sesiones que os interesan y pídelas al final."));
+    c.s.forEach(function (x, i) {
+      var sec = el("section", "f-ses"), lab = el("label"), hd = el("h3", "", (c.s.length > 1 ? "Sesión " + (i + 1) + " · " : "") + x[0]);
+      if (c.s.length > 1) { var ch = el("input"); ch.type = "checkbox"; ch.value = String(i); lab.appendChild(ch); }
+      lab.appendChild(hd); sec.appendChild(lab); var dl = el("dl"); x[1].forEach(function (y) { dl.appendChild(el("dt", "", y[0])); dl.appendChild(el("dd", "", y[1])); }); sec.appendChild(dl); body.appendChild(sec);
+    });
+    if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; history.replaceState(null, "", "#formacion-" + c.id);
+  }
+  function cerrar() { dlg.close(); }
+  document.getElementById("ficha-x").addEventListener("click", cerrar);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) cerrar(); });
+  dlg.addEventListener("close", function () { if (location.hash.indexOf("#formacion-") === 0) history.replaceState(null, "", location.pathname + location.search); });
+  document.getElementById("ficha-pedir").addEventListener("click", function () {
+    var f = document.getElementById("contact-form"), m = f.mensaje, xs = [].map.call(body.querySelectorAll("input:checked"), function (i) { return "- Sesión " + (+i.value + 1) + ": " + actual.s[+i.value][0]; });
+    var t = "Nos interesa la formación " + actual.id + " · " + actual.t + (xs.length ? ", en concreto:\n" + xs.join("\n") : ".");
+    if (m.value.indexOf(t) < 0) m.value = (m.value.trim() ? m.value.trim() + "\n\n" : "") + t;
+    f.interes.value = "Cursos del catálogo"; cerrar(); document.getElementById("contacto").scrollIntoView(); f.nombre.focus({ preventScroll: true });
+  });
+  function porEnlace() { var id = location.hash.replace("#formacion-", ""); if (id !== location.hash) C.forEach(function (c) { if (c.id === id) abrir(c); }); }
+  window.addEventListener("hashchange", porEnlace); setTimeout(porEnlace, 0);
   function render() {
     var term = norm(q.value.trim()); grid.textContent = ""; var n = 0, last = "";
     C.forEach(function (c) {
-      if (filt !== "todos" && c[0] !== filt) return;
-      if (term && norm(c[1] + " " + c[2]).indexOf(term) < 0) return;
+      if (filt !== "todos" && c.b !== filt) return;
+      if (term && norm(JSON.stringify(c)).indexOf(term) < 0) return;
       n++;
-      if (c[0] !== last) { last = c[0]; var bh = document.createElement("h3"); bh.textContent = CAT[c[0]]; bh.style.cssText = "grid-column:1/-1;margin:18px 0 0;font-size:22px;color:var(--gold-ink)"; grid.appendChild(bh); }
-      var a = document.createElement("article"); a.className = "course";
-      var k = document.createElement("div"); k.className = "cat"; k.textContent = CAT[c[0]]; a.appendChild(k);
-      if (c[3]) { var nw = document.createElement("span"); nw.className = "new"; nw.textContent = "NUEVO"; a.appendChild(nw); }
-      var h = document.createElement("h3"); h.textContent = c[1]; a.appendChild(h);
-      var p = document.createElement("p"); p.textContent = c[2]; a.appendChild(p);
+      if (c.b !== last) { last = c.b; var bh = el("div", "block-head"); bh.appendChild(el("h3", "", CAT[c.b])); bh.appendChild(el("p", "", INTRO[c.b])); grid.appendChild(bh); }
+      var a = el("article", "course");
+      a.appendChild(el("h4", "", c.id + " · " + c.t));
+      a.appendChild(el("p", "", c.d));
+      var m = el("div", "meta"); m.appendChild(el("span", "", c.dur)); m.appendChild(el("span", "", c.p)); a.appendChild(m);
+      var bt = el("button", "ver", "Ver el temario"); bt.type = "button"; bt.setAttribute("aria-label", "Ver el temario de " + c.t); bt.addEventListener("click", function () { abrir(c); }); a.appendChild(bt);
       grid.appendChild(a);
     });
     countEl.textContent = n === 0 ? "No hay cursos con ese nombre. Escríbenos y te lo preparamos." : (n === 1 ? "1 formación" : n + " formaciones") + (filt === "todos" && !term ? " en 7 bloques" : "");
@@ -817,7 +852,11 @@ footer a:hover { color: var(--gold-soft); }
     e.preventDefault();
     var name = form.nombre.value.trim(), mail = form.email.value.trim(), text = form.mensaje.value.trim();
     if (!name || !text || mail.indexOf("@") < 1) { msg.textContent = "Rellena tu nombre, un correo válido y el mensaje para poder responderte."; return; }
-    if (!CONFIG.formulario) { msg.textContent = "El formulario se activará al publicar la web. Mientras tanto, escríbenos a sdarder@ipforlearning.com."; return; }
+    if (!CONFIG.formulario) {
+      var body = text + "\n\n" + name + (form.colegio.value.trim() ? "\n" + form.colegio.value.trim() : "") + "\n" + mail;
+      location.href = "mailto:sdarder@ipforlearning.com?subject=" + encodeURIComponent("Consulta web IPL · " + form.interes.value) + "&body=" + encodeURIComponent(body);
+      msg.textContent = "Se abre tu correo con la consulta ya escrita: solo tienes que pulsar Enviar. Si no se abre, escríbenos a sdarder@ipforlearning.com."; return;
+    }
     fetch(CONFIG.formulario, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) })
       .then(function (r) { if (r.ok) { form.reset(); msg.textContent = "Consulta enviada. Te responderemos lo antes posible."; } else { msg.textContent = "No se ha podido enviar. Inténtalo de nuevo en unos minutos."; } })
       .catch(function () { msg.textContent = "No se ha podido enviar. Revisa tu conexión e inténtalo de nuevo."; });
