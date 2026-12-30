@@ -1,0 +1,4 @@
+Artículos ya escritos que esperan su fecha. publicar.py NO los lee.
+El día de su fecha (por la mañana): mover el .md a _blog/articulos/, ejecutar python3 _blog/publicar.py, commit y push.
+- 2027-01-01-ano-nuevo-familia-ia-2027.md → viernes 1-1-2027
+- 2027-01-08-feedback-con-ia.md → viernes 8-1-2027
