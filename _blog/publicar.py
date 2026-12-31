@@ -7,6 +7,7 @@ una línea «---» y el texto en Markdown sencillo (## títulos, párrafos, list
 
 Crea blog/index.html, blog/<slug>.html y actualiza en index.html la sección «Del blog»
 (entre <!--BLOG:INICIO--> y <!--BLOG:FIN-->).
+Crea también leer/index.html: enlace fijo (bio de Instagram) que abre el último artículo.
 Uso: python3 _blog/publicar.py
 """
 import html, re, pathlib, datetime
@@ -171,6 +172,20 @@ def main():
               '<p class="firma">Sonina Darder · CEO de IPL</p></div></div>'
               f'<div class="wrap lista">{lista}</div>')
     (OUT / "index.html").write_text(pagina("Blog · IPL & Educational Coaching", "Ideas prácticas sobre inteligencia artificial en educación para docentes y colegios.", cuerpo, f"{WEB}blog/"), encoding="utf-8")
+
+    # leer/ : enlace fijo para la bio de Instagram; abre siempre el último artículo
+    if arts:
+        a = arts[0]
+        destino = f'../blog/{a["slug"]}.html'
+        titulo, resumen = html.escape(a["titulo"]), html.escape(a["resumen"])
+        fijo = RAIZ / "leer"
+        fijo.mkdir(exist_ok=True)
+        (fijo / "index.html").write_text(
+            f'<!doctype html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{titulo} · Blog IPL</title><meta name="description" content="{resumen}">'
+            f'<meta http-equiv="refresh" content="0; url={destino}"><link rel="canonical" href="{WEB}blog/{a["slug"]}.html">'
+            f'<script>location.replace("{destino}")</script></head>'
+            f'<body><p><a href="{destino}">Leer: {titulo}</a></p></body></html>\n', encoding="utf-8")
 
     # Portada: sección «Del blog» con los 3 últimos
     idx = RAIZ / "index.html"
